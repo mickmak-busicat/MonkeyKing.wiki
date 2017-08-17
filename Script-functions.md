@@ -1,6 +1,6 @@
 Provided methods in MonkeyKing Tool
 
-## Data type:
+# Data type:
 * float: python builtin float type
 * int: python builtin int type
 * str: python builtin string
