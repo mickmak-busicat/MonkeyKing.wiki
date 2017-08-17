@@ -93,6 +93,8 @@ Script dict is a dictionary contains the action and all parameters. Example:
 Monkey King uses default image comparison method to do the screen checking provided by monkeyrunner. It is a simplest pixel-by-pixel checking between two images and then return match level of them. The match level is from 0 to 1 which means 0% to 100% match.
 In Monkey King script, there are several function have a parameter called `threshold`. It indicates the acceptance of matching. Default is `0.9` set in config file which means the function result is `True` when match level > 0.9 otherwise `False`.
 
+## Writing a script
+In the repo, there is a simple script editor that may help you better to write monkey king script. Remember to save your work regularly!
 
 ## Game reset configurations
 TODO
