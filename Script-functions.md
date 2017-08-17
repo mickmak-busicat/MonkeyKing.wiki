@@ -186,7 +186,7 @@ _Usage: `jump-false <target>`_
 * target([pointer](https://github.com/mickmak-busicat/MonkeyKing/wiki/Script-functions#data-type)), Go to target line, _Default: None_
 
 ## checkpoint
-Mark a checkpoint. Uses for jump action.
+Mark current line to be checkpoint with an unique name. Uses for `jump functions`.
 
 _Usage: `checkpoint <id>`_
 
