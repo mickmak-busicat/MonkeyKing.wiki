@@ -11,7 +11,7 @@ Provided functions in MonkeyKing script.
 * pointer: A checkpoint name in string or a line number.
 
 ## Branch Flag:
-> A branch flag is a bool variable that is shared over the whole program. You can set is to be `True` or `False` by `branch-screen` function. Its main function is to manipulate script flow using conditional `jump functions`.
+A branch flag is a bool variable that is shared over the whole program. You can only set it to be `True` or `False` by `branch-screen` function. Its main function is to work together with conditional `jump functions` to manipulate script flow.
 
 ***
 
