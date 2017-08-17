@@ -1,6 +1,6 @@
-Provided methods in MonkeyKing Tool
+Provided functions in MonkeyKing script.
 
-# Data type:
+### Data type:
 * float: python builtin float type
 * int: python builtin int type
 * str: python builtin string
@@ -8,9 +8,11 @@ Provided methods in MonkeyKing Tool
 * position: A tuple of int eg, (100, 240) or a position ID in config file.
 * pointer: A checkpoint name in string or a line number.
 
+### Branch variable:
+> A branch variable is a bool variable that is shared over the whole program. You can set is to be `True` or `False` by `branch-screen` function. Its main function is to manipulate script flow using `jump functions` based on screen checking result.
 
 ## wait-screen
-Tell monkey king to wait the target screen appears. Check by screen image comparison(?).
+Tell monkey king to wait the target screen appears. [Check by screen image comparison](https://github.com/mickmak-busicat/MonkeyKing/wiki/Contribute-in-scripting#screen-match-checking).
 
 _Usage: `wait-screen <screenId> <maxAttempt> <interval> <threshold> <optional>`_
 
@@ -22,7 +24,7 @@ _Usage: `wait-screen <screenId> <maxAttempt> <interval> <threshold> <optional>`_
 * optional(bool), If this step failed will stop further automation if not optional, _Default: False_
 
 ## branch-screen
-Mark branch variable to be True or False with check by screen image comparison(?).
+Mark branch variable to be True or False with [check by screen image comparison](https://github.com/mickmak-busicat/MonkeyKing/wiki/Contribute-in-scripting#screen-match-checking).
 
 _Usage: `branch-screen <screenId> <threshold>`_
 
@@ -31,19 +33,19 @@ _Usage: `branch-screen <screenId> <threshold>`_
 * threshold(float), Percentage of match with current screen and Screen ID, _Default: DEFAULTS['checkScreenThreshold']_
 
 ## tap-until-screen
-Tell monkey king to tap on (DEFAULTS['screenCenter']) to pass screen until target screen appears. Check by screen image comparison(?).
+Tell monkey king to tap on (DEFAULTS['screenCenter']) to pass screen until target screen appears. [Check by screen image comparison](https://github.com/mickmak-busicat/MonkeyKing/wiki/Contribute-in-scripting#screen-match-checking).
 
 _Usage: `tap-until-screen <screenId> <maxTap> <interval> <threshold> <optional>`_
 
 **Parameters:**
 * screenId(str), Screen ID in config, _Default: None_
 * maxTap(int), Maximum tap attempt before screen appears, _Default: DEFAULTS['waitUntilScreenMaxAttempt']_
-* interval(int), Time wait between tap attempt, _DEFAULTS['waitUntilScreenInterval']_
+* interval(int), Time wait between tap attempt, _Default: DEFAULTS['waitUntilScreenInterval']_
 * threshold(float), Percentage of match with current screen and Screen ID, _Default: DEFAULTS['checkScreenThreshold']_
 * optional(bool), If this step failed will stop further automation if not optional, _Default: False_
 
 ## pass-screen
-Tell monkey king to tap on screen position to pass target screen.
+Tell monkey king to tap on screen position to pass target screen. [Check by screen image comparison](https://github.com/mickmak-busicat/MonkeyKing/wiki/Contribute-in-scripting#screen-match-checking).
 
 _Usage: `pass-screen <screenId> <maxAttempt> <interval> <threshold> <position> <optional>`_
 
@@ -52,7 +54,7 @@ _Usage: `pass-screen <screenId> <maxAttempt> <interval> <threshold> <position> <
 * maxAttempt(int), Max attempt count, _Default: DEFAULTS['waitUntilScreenMaxAttempt']_
 * interval(int), Time wait between attempt, _Default: DEFAULTS['waitUntilScreenInterval']_
 * threshold(float), Percentage of match with current screen and Screen ID, _Default: DEFAULTS['checkScreenThreshold']_
-* position(position), Tap position on screen, _Default: Use position ID "pass-{screenID}" or None if position ID is not present in config_
+* position([position](https://github.com/mickmak-busicat/MonkeyKing/wiki/Script-functions#data-type)), Tap position on screen, _Default: Use position ID "pass-{screenID}" or None if position ID is not present in config_
 * optional(bool), If this step failed will stop further automation if not optional, _Default: False_
 
 ## sleep
@@ -77,7 +79,7 @@ Tell monkey king to tap on a position.
 _Usage: `tap <position>`_
 
 **Parameters:**
-* position(position), Tap position on screen, _Default: None_
+* position([position](https://github.com/mickmak-busicat/MonkeyKing/wiki/Script-functions#data-type)), Tap position on screen, _Default: None_
 
 ## hold
 Tell monkey king to hold on a position.
@@ -85,7 +87,7 @@ Tell monkey king to hold on a position.
 _Usage: `hold <position>`_
 
 **Parameters:**
-* position(position), Hold position on screen, _Default: None_
+* position([position](https://github.com/mickmak-busicat/MonkeyKing/wiki/Script-functions#data-type)), Hold position on screen, _Default: None_
 
 ## release
 Tell monkey king to release hold event.
@@ -100,8 +102,8 @@ Tell monkey king to do drag gesture.
 _Usage: `drag <from> <to> <duration>`_
 
 **Parameters:**
-* from(position), Start position, _Default: None_
-* to(position), End position, _Default: None_
+* from([position](https://github.com/mickmak-busicat/MonkeyKing/wiki/Script-functions#data-type)), Start position, _Default: None_
+* to([position](https://github.com/mickmak-busicat/MonkeyKing/wiki/Script-functions#data-type)), End position, _Default: None_
 * duration(float), Time will be used to move from start position to end position, _Default: 0_
 
 ## press
@@ -161,7 +163,7 @@ Tell monkey king to jump to target script label line or a line number.
 _Usage: `jump <target>`_
 
 **Parameters:**
-* target(pointer), Go to target line, _Default: None_
+* target([pointer](https://github.com/mickmak-busicat/MonkeyKing/wiki/Script-functions#data-type)), Go to target line, _Default: None_
 
 ## jump-true
 Tell monkey king to jump to target script checkpoint line or a line number if branch variable(?) is True.
@@ -169,7 +171,7 @@ Tell monkey king to jump to target script checkpoint line or a line number if br
 _Usage: `jump-true <target>`_
 
 **Parameters:**
-* target(pointer), Go to target line, _Default: None_
+* target([pointer](https://github.com/mickmak-busicat/MonkeyKing/wiki/Script-functions#data-type)), Go to target line, _Default: None_
 
 ## jump-false
 Tell monkey king to jump to target script checkpoint line or a line number if branch variable(?) is False.
@@ -177,7 +179,7 @@ Tell monkey king to jump to target script checkpoint line or a line number if br
 _Usage: `jump-false <target>`_
 
 **Parameters:**
-* target(pointer), Go to target line, _Default: None_
+* target([pointer](https://github.com/mickmak-busicat/MonkeyKing/wiki/Script-functions#data-type)), Go to target line, _Default: None_
 
 ## checkpoint
 Mark a checkpoint. Uses for jump action.
