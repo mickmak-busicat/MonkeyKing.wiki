@@ -1,6 +1,8 @@
 Provided functions in MonkeyKing script.
 
-### Data type:
+# Useful information:
+
+## Data type:
 * float: python builtin float type
 * int: python builtin int type
 * str: python builtin string
@@ -8,8 +10,10 @@ Provided functions in MonkeyKing script.
 * position: A tuple of int eg, (100, 240) or a position ID in config file.
 * pointer: A checkpoint name in string or a line number.
 
-### Branch variable:
-> A branch variable is a bool variable that is shared over the whole program. You can set is to be `True` or `False` by `branch-screen` function. Its main function is to manipulate script flow using `jump functions` based on screen checking result.
+## Branch Flag:
+> A branch flag is a bool variable that is shared over the whole program. You can set is to be `True` or `False` by `branch-screen` function. Its main function is to manipulate script flow using conditional `jump functions`.
+
+# All functions:
 
 ## wait-screen
 Tell monkey king to wait the target screen appears. [Check by screen image comparison](https://github.com/mickmak-busicat/MonkeyKing/wiki/Contribute-in-scripting#screen-match-checking).
@@ -24,7 +28,7 @@ _Usage: `wait-screen <screenId> <maxAttempt> <interval> <threshold> <optional>`_
 * optional(bool), If this step failed will stop further automation if not optional, _Default: False_
 
 ## branch-screen
-Mark branch variable to be True or False with [check by screen image comparison](https://github.com/mickmak-busicat/MonkeyKing/wiki/Contribute-in-scripting#screen-match-checking).
+Mark [branch flag](https://github.com/mickmak-busicat/MonkeyKing/wiki/Script-functions#branch-flag) to be True or False with [check by screen image comparison](https://github.com/mickmak-busicat/MonkeyKing/wiki/Contribute-in-scripting#screen-match-checking).
 
 _Usage: `branch-screen <screenId> <threshold>`_
 
@@ -166,7 +170,7 @@ _Usage: `jump <target>`_
 * target([pointer](https://github.com/mickmak-busicat/MonkeyKing/wiki/Script-functions#data-type)), Go to target line, _Default: None_
 
 ## jump-true
-Tell monkey king to jump to target script checkpoint line or a line number if branch variable(?) is True.
+Tell monkey king to jump to target script checkpoint line or a line number if [branch flag](https://github.com/mickmak-busicat/MonkeyKing/wiki/Script-functions#branch-flag) is True.
 
 _Usage: `jump-true <target>`_
 
@@ -174,7 +178,7 @@ _Usage: `jump-true <target>`_
 * target([pointer](https://github.com/mickmak-busicat/MonkeyKing/wiki/Script-functions#data-type)), Go to target line, _Default: None_
 
 ## jump-false
-Tell monkey king to jump to target script checkpoint line or a line number if branch variable(?) is False.
+Tell monkey king to jump to target script checkpoint line or a line number if [branch flag](https://github.com/mickmak-busicat/MonkeyKing/wiki/Script-functions#branch-flag) is False.
 
 _Usage: `jump-false <target>`_
 
