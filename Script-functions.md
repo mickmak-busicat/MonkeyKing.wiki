@@ -13,6 +13,8 @@ Provided functions in MonkeyKing script.
 ## Branch Flag:
 > A branch flag is a bool variable that is shared over the whole program. You can set is to be `True` or `False` by `branch-screen` function. Its main function is to manipulate script flow using conditional `jump functions`.
 
+***
+
 # All functions:
 
 ## wait-screen
