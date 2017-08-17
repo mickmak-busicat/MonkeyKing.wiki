@@ -88,7 +88,7 @@ _Usage: `tap <position>`_
 * position([position](https://github.com/mickmak-busicat/MonkeyKing/wiki/Script-functions#data-type)), Tap position on screen, _Default: None_
 
 ## hold
-Tell monkey king to hold on a position.
+Tell monkey king to hold touch on a screen position.
 
 _Usage: `hold <position>`_
 
@@ -96,14 +96,14 @@ _Usage: `hold <position>`_
 * position([position](https://github.com/mickmak-busicat/MonkeyKing/wiki/Script-functions#data-type)), Hold position on screen, _Default: None_
 
 ## release
-Tell monkey king to release hold event.
+Tell monkey king to release hold touch event.
 
 _Usage: `release`_
 
 **No parameters.**
         
 ## drag
-Tell monkey king to do drag gesture.
+Tell monkey king to perform drag gesture on screen.
 
 _Usage: `drag <from> <to> <duration>`_
 
