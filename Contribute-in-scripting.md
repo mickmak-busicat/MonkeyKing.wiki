@@ -39,7 +39,7 @@ ENV_CONFIG = {
 
 ## Special config structure
 ### Screen info dict
-Screen info dict is a reference to identify a screen. It should be able to be used in matching a screen. Example:
+* Screen info dict is a reference to identify a screen. It should be able to be used in matching a screen. Example:
 ```
 {
     'id': 'title-screen', # Unique ID for a screen
@@ -51,15 +51,19 @@ In script.mks:
 branch-screen title-screen .
 > return True if cropped area(rect) of current screen 90% matches image in file path.
 ```
+* Screen info script format: <Screen ID> <file> <Rect>. Example:
+`news-notice . 263,184,233,59 # No file screen info`
+`news-popup cap/news-popup.png 282,1154,144,107 # Screen info with file`
 
 ### Coordinate info dict
-Coordinate info dict is a reference to give a meaning to a point. It is useful for touch event position. Example:
+* Coordinate info dict is a reference to give a meaning to a point. It is useful for touch event position. Example:
 ```
 {
     'id': 'close-news-button',
     'position': (360, 1204)
 },
 ```
+* Coordinate script format: <Coordinate ID> <Point>. Example: `pass-title-screen 360,678`
 
 ### Script dict
 Script dict is a dictionary contains the action and all parameters. Example:
@@ -71,15 +75,13 @@ Script dict is a dictionary contains the action and all parameters. Example:
     'duration': 1
 }
 ```
+* [Script dict format](https://github.com/mickmak-busicat/MonkeyKing/wiki/Script-functions)
+* [Example](https://github.com/mickmak-busicat/MonkeyKing/blob/master/bundles/test/script/part2.mks)
 
 ## Screen match checking
 Monkey King uses default image comparison method to do the screen checking provided by monkeyrunner. It is a simplest pixel-by-pixel checking between two images and then return match level of them. The match level is from 0 to 1 which means 0% to 100% match.
 In Monkey King script, there are several function have a parameter called `threshold`. It indicates the acceptance of matching. Default is `0.9` set in config file which means the function result is `True` when match level > 0.9 otherwise `False`.
 
-## Screen configurations
-
-## Position configurations
 
 ## Game reset configurations
-
-## Game backup configurations
+TODO
