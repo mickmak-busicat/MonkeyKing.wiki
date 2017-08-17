@@ -1,4 +1,5 @@
 ## Bundle structure
+TODO: support apk version
 TODO: init script for a bundle. monkeykingproj name
 > generate: 
 {name}Config.py
