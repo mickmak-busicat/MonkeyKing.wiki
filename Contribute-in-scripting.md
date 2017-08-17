@@ -1,4 +1,14 @@
 ## Bundle structure
+TODO: init script for a bundle. monkeykingproj name
+> generate: 
+{name}Config.py
+/caps
+/screen
+/script
+/script/coord1.mks
+/script/screen1.mks
+/script/main1.mks
+TODO: Config resolution
 
 ## Config structure
 Following keys are required in env config dict:
@@ -85,3 +95,5 @@ In Monkey King script, there are several function have a parameter called `thres
 
 ## Game reset configurations
 TODO
+
+## Tricks to transform to script
